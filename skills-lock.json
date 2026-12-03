@@ -35,19 +35,18 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
-    "next-best-practices": {
-      "computedHash": "",
-      "source": "vercel-labs/next-skills",
+    "next-cache-components-adoption": {
+      "commit": "99d01dbebd99f681a76c67c28275cc8bbcf06801",
+      "computedHash": "337c8f8a3e1f10341978cab858008f707e3a77e313de7e85d4e94e915c354a6b",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
       "sourceType": "github"
     },
-    "next-cache-components": {
-      "computedHash": "",
-      "source": "vercel-labs/next-skills",
-      "sourceType": "github"
-    },
-    "next-upgrade": {
-      "computedHash": "",
-      "source": "vercel-labs/next-skills",
+    "next-cache-components-optimizer": {
+      "commit": "99d01dbebd99f681a76c67c28275cc8bbcf06801",
+      "computedHash": "fb37bb1709345039ee9e172ad97df5e80d49c6066f57ba00fb80e660fac3a85f",
+      "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+      "source": "vercel/next.js",
       "sourceType": "github"
     },
     "nodejs-backend-patterns": {
