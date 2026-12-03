@@ -1,46 +1,42 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useState, useEffect, useRef } from 'react'
+import { Container } from '@/components/design-system/Content'
 import Image from 'next/image'
-import CTAButton from './CTAButton'
+import type { ReactNode, RefObject } from 'react'
 
-const VIDEO_LOAD_TIMEOUT = 5000
 const SCROLL_INDICATOR_BOUNCE_DISTANCE_PX = 5
 const SCROLL_DOT_BOUNCE_DISTANCE_PX = 12
 const SCROLL_INDICATOR_Y_RANGE = [0, SCROLL_INDICATOR_BOUNCE_DISTANCE_PX, 0]
 const SCROLL_DOT_Y_RANGE = [0, SCROLL_DOT_BOUNCE_DISTANCE_PX, 0]
 
-export default function HeroSection() {
-  const videoMp4Url = process.env.NEXT_PUBLIC_HERO_VIDEO_URL
-  const videoWebmUrl = videoMp4Url?.replace('.mp4', '.webm')
-  const [showVideo, setShowVideo] = useState(true)
-  const [videoLoaded, setVideoLoaded] = useState(false)
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    if (videoLoaded) {
-      return
-    }
-
-    // Set a timeout to show fallback if video doesn't load within 5 seconds
-    const timeout = setTimeout(() => {
-      setShowVideo(false)
-    }, VIDEO_LOAD_TIMEOUT)
-
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [videoLoaded])
-
-  const handleVideoLoaded = () => {
-    setVideoLoaded(true)
-  }
-
-  const handleVideoError = () => {
-    setShowVideo(false)
-  }
-
+export function HeroLayout({
+  showVideo,
+  videoRef,
+  videoWebmUrl,
+  videoMp4Url,
+  handleVideoLoaded,
+  handleVideoError,
+  logoSrc,
+  logoAlt,
+  title,
+  subtitle,
+  description,
+  action,
+}: {
+  showVideo: boolean
+  videoRef: RefObject<HTMLVideoElement | null>
+  videoWebmUrl?: string
+  videoMp4Url?: string
+  handleVideoLoaded: () => void
+  handleVideoError: () => void
+  logoSrc: string
+  logoAlt: string
+  title: ReactNode
+  subtitle: ReactNode
+  description: ReactNode
+  action: ReactNode
+}) {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Video Background with Fallback */}
@@ -90,7 +86,7 @@ export default function HeroSection() {
         )}
       </div>
 
-      <div className="container mx-auto px-4 py-20 relative z-10">
+      <Container className="py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, translateY: 20 }}
@@ -100,8 +96,8 @@ export default function HeroSection() {
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 drop-shadow-lg">
               <div className="mb-4 flex justify-center">
                 <Image
-                  src="/logo.png"
-                  alt="zwem.coach"
+                  src={logoSrc}
+                  alt={logoAlt}
                   width={600}
                   height={150}
                   className="w-80 md:w-[600px] h-auto drop-shadow-lg"
@@ -109,12 +105,12 @@ export default function HeroSection() {
                 />
               </div>
               <span className="text-3xl md:text-5xl lg:text-7xl text-athletic-accent block break-words">
-                Technieklessen crawl Vilvoorde
+                {title}
               </span>
             </h1>
 
             <p className="text-xl md:text-2xl text-white mb-4 leading-relaxed drop-shadow-md">
-              Met Olympische expertise van Pieter Timmers en Ward Pellegrims
+              {subtitle}
             </p>
 
             <motion.p
@@ -123,7 +119,7 @@ export default function HeroSection() {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="text-lg md:text-xl text-athletic-accent font-display font-semibold mb-8 drop-shadow-md"
             >
-              Van beginners tot gevorderden.
+              {description}
             </motion.p>
 
             <motion.div
@@ -131,11 +127,11 @@ export default function HeroSection() {
               animate={{ opacity: 1, translateY: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
             >
-              <CTAButton />
+              {action}
             </motion.div>
           </motion.div>
         </div>
-      </div>
+      </Container>
 
       {/* Scroll Indicator */}
       <motion.div
