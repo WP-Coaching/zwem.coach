@@ -27,6 +27,9 @@ test.describe('zwem.coach Homepage', () => {
   }) => {
     await expect(
       page.getByRole('button', { name: /Lessenreeks.*Vanaf januari 2027/i })
+    ).toHaveAttribute('type', 'button')
+    await expect(
+      page.getByRole('button', { name: /Lessenreeks.*Vanaf januari 2027/i })
     ).toBeVisible()
   })
 
