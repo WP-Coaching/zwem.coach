@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { CourseContent } from '../src/components/site/courses/CourseContent'
+import { CourseContent } from '@/components/site/courses/CourseContent'
 
 const period = {
   title: 'Test course',

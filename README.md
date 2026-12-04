@@ -12,7 +12,7 @@ This is the official website for zwem.coach, offering professional crawl swimmin
 - **React:** React 19
 - **Styling:** Tailwind CSS with ocean/athletic theme
 - **Animations:** Framer Motion
-- **Testing:** Playwright E2E tests
+- **Testing:** Vitest unit tests and Playwright E2E tests
 - **Code Formatting:** Prettier
 - **Analytics:** Vercel Analytics & Speed Insights
 - **Payment:** Stripe Payment Links
@@ -104,6 +104,10 @@ npm run format
 # Run E2E tests
 npm run test:e2e
 
+# Run unit tests and generate coverage
+npm run test:unit
+npm run test:unit -- --coverage
+
 # Run E2E tests in headed mode
 npm run test:e2e:headed
 
@@ -141,12 +145,13 @@ zwem.coach/
 │       └── site-config.ts                # Site configuration constants
 ├── tests/
 │   ├── homepage.spec.ts                  # Homepage E2E tests
-│   ├── course-content.spec.tsx           # Course schedule & registration tests
+│   ├── unit/                             # Vitest unit and component tests
 │   ├── page-styling.spec.ts              # Design-system styling boundary tests
 │   └── button-link.types.tsx             # Type-level regression tests for ButtonLink
 ├── public/                               # Static assets
 ├── tailwind.config.mjs                   # Tailwind configuration
 ├── playwright.config.ts                  # Playwright configuration
+├── vitest.config.ts                      # Vitest and coverage configuration
 ├── next.config.mjs                       # Next.js configuration
 ├── open-next.config.ts                   # OpenNext Cloudflare configuration
 ├── wrangler.jsonc                        # Cloudflare Workers configuration
@@ -184,6 +189,10 @@ builds use the same toolchain locally and in Cloudflare.
 4. Deploy!
 
 ## Testing
+
+Vitest runs unit and component tests. `npm run test:unit -- --coverage` reports coverage for
+all TypeScript source files, including untested files, and writes Cobertura XML
+for GitHub Code Quality. Browser execution is not included in this report.
 
 The website includes comprehensive E2E tests for:
 
