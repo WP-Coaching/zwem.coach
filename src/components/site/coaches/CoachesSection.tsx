@@ -134,7 +134,6 @@ export default function CoachesSection() {
               reverse
               src="/ward.jpeg"
               alt="Ward Pellegrims - Olympisch Coach"
-              priority
             />
           </ProfileRow>
         </Layout>

@@ -38,7 +38,7 @@ export function ProfilePhoto({
 >) {
   return (
     <div className={reverse ? 'relative order-1 md:order-2' : 'relative'}>
-      <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+      <div className="relative aspect-square rounded-2xl overflow-hidden shadow-2xl">
         <Image
           {...props}
           alt={alt}
