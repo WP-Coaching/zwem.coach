@@ -15,8 +15,11 @@ export default function CTAButton({
     <div className="flex justify-center">
       <Button
         onClick={() => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches
           document.getElementById(target)?.scrollIntoView({
-            behavior: 'smooth',
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
           })
         }}
         whileHover={{ scale: 1.05 }}

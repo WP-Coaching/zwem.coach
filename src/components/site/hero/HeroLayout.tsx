@@ -40,7 +40,7 @@ export function HeroLayout({
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Video Background with Fallback */}
-      <div className="absolute inset-0 w-full h-full">
+      <div className="absolute inset-0 w-full h-full" aria-hidden="true">
         {showVideo ? (
           <>
             <video
@@ -94,16 +94,17 @@ export function HeroLayout({
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 drop-shadow-lg">
-              <div className="mb-4 flex justify-center">
+              <span className="mb-4 flex justify-center">
                 <Image
                   src={logoSrc}
                   alt={logoAlt}
                   width={600}
                   height={150}
+                  style={{ height: 'auto' }}
                   className="w-80 md:w-[600px] h-auto drop-shadow-lg"
                   priority
                 />
-              </div>
+              </span>
               <span className="text-3xl md:text-5xl lg:text-7xl text-athletic-accent block break-words">
                 {title}
               </span>
@@ -135,6 +136,7 @@ export function HeroLayout({
 
       {/* Scroll Indicator */}
       <motion.div
+        aria-hidden="true"
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

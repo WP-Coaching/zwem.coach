@@ -1,13 +1,17 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { Container } from '@/components/design-system/Content'
 
 export default function Footer() {
   return (
     <footer className="bg-athletic-dark text-white py-16 relative overflow-hidden">
       {/* Background decorative element */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none opacity-10"
+      >
         <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-ocean-400 rounded-full filter blur-3xl"></div>
       </div>
 
@@ -38,6 +42,7 @@ export default function Footer() {
                   aria-label="Stuur ons een email"
                 >
                   <svg
+                    aria-hidden="true"
                     className="w-5 h-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
@@ -55,6 +60,7 @@ export default function Footer() {
                   aria-label="Volg ons op Instagram"
                 >
                   <svg
+                    aria-hidden="true"
                     className="w-5 h-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
@@ -72,6 +78,7 @@ export default function Footer() {
                   aria-label="Volg ons op LinkedIn"
                 >
                   <svg
+                    aria-hidden="true"
                     className="w-5 h-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
@@ -116,19 +123,19 @@ export default function Footer() {
               </span>
             </div>
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 mt-2 md:mt-0">
-              <a
+              <Link
                 href="/algemene-voorwaarden"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Algemene Voorwaarden
-              </a>
+              </Link>
               <span className="hidden md:inline text-gray-600">•</span>
-              <a
+              <Link
                 href="/privacybeleid"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 Privacyverklaring
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

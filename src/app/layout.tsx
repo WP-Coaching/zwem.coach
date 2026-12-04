@@ -3,7 +3,13 @@ import { Inter, Poppins, Jua } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { getSiteUrl, getOgImageUrl, SITE_NAME, SITE_LOCALE } from '@/lib/site-config'
+import { MotionProvider } from '@/components/site/layout/MotionProvider'
+import {
+  getSiteUrl,
+  getOgImageUrl,
+  SITE_NAME,
+  SITE_LOCALE,
+} from '@/lib/site-config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -98,9 +104,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="nl" className={`${inter.variable} ${poppins.variable} ${jua.variable}`}>
+    <html
+      lang="nl"
+      className={`${inter.variable} ${poppins.variable} ${jua.variable}`}
+    >
       <body>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>
