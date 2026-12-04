@@ -1,6 +1,6 @@
 # zwem.coach - Start to Crawl Vilvoorde
 
-A modern, professional website for zwem.coach swimming programs in Vilvoorde, Belgium, built with Next.js 15, Tailwind CSS, and Stripe integration.
+A modern, professional website for zwem.coach swimming programs in Vilvoorde, Belgium, built with Next.js 16, Tailwind CSS, and Stripe integration.
 
 ## Overview
 
@@ -8,7 +8,7 @@ This is the official website for zwem.coach, offering professional crawl swimmin
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router) with Turbopack
+- **Framework:** Next.js 16 (App Router) with Turbopack
 - **React:** React 19
 - **Styling:** Tailwind CSS with ocean/athletic theme
 - **Animations:** Framer Motion
@@ -75,9 +75,12 @@ Fill in your Stripe Payment Links and video url:
 ```env
 NEXT_PUBLIC_SITE_URL=https://www.zwem.coach
 NEXT_PUBLIC_OG_IMAGE_URL=https://www.zwem.coach/og-image.jpg
-NEXT_PUBLIC_STRIPE_MONDAY_2_LINK=https://buy.stripe.com/your-monday-link
-NEXT_PUBLIC_STRIPE_WEDNESDAY_2_LINK=https://buy.stripe.com/your-wednesday-link
+NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK=https://buy.stripe.com/your-jan-mrt-monday-link
+NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK=https://buy.stripe.com/your-jan-mrt-wednesday-link
+NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK=https://buy.stripe.com/your-apr-jun-monday-link
+NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK=https://buy.stripe.com/your-apr-jun-wednesday-link
 NEXT_PUBLIC_HERO_VIDEO_URL=https://your-vercel-blob-url.vercel-storage.com/your-video.mp4
+NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK=https://buy.stripe.com/your-open-water-link
 ```
 
 ## Scripts
@@ -122,22 +125,31 @@ zwem.coach/
 │   │   └── algemene-voorwaarden/
 │   │       └── page.tsx                  # Terms and conditions page
 │   ├── components/
-│   │   ├── CTAButton.tsx                 # CTA button with modal
-│   │   ├── HeroSection.tsx               # Hero section
-│   │   ├── ProgramSection.tsx            # Program information
-│   │   ├── CoachesSection.tsx            # Coaches bios
-│   │   ├── ScheduleSection.tsx           # Dates, times & location
-│   │   ├── PricingSection.tsx            # Pricing & requirements
-│   │   └── Footer.tsx                    # Footer with contact info
+│   │   ├── design-system/                # Reusable UI primitives (Button, Card, Layout, List, etc.)
+│   │   └── site/                         # Site-specific compositions grouped by feature
+│   │       ├── coaches/                  # Coaches section & profile
+│   │       ├── courses/                  # Schedule section, course content & registration actions
+│   │       ├── hero/                     # Hero section, layout & CTA button
+│   │       ├── layout/                   # Site-wide layout components (Footer)
+│   │       ├── legal/                    # Legal page content composition
+│   │       ├── pricing/                  # Pricing section, gear list & price summary
+│   │       └── program/                  # Program section & feature content
+│   ├── content/
+│   │   ├── home-content.ts               # Homepage copy, schedule & pricing data
+│   │   └── legal-content.ts              # Legal content (terms & privacy)
 │   └── lib/
-│       ├── legal-content.ts              # Legal content (terms & privacy)
 │       └── site-config.ts                # Site configuration constants
 ├── tests/
-│   └── homepage.spec.ts                  # E2E tests
+│   ├── homepage.spec.ts                  # Homepage E2E tests
+│   ├── course-content.spec.tsx           # Course schedule & registration tests
+│   ├── page-styling.spec.ts              # Design-system styling boundary tests
+│   └── button-link.types.tsx             # Type-level regression tests for ButtonLink
 ├── public/                               # Static assets
-├── tailwind.config.js                    # Tailwind configuration
+├── tailwind.config.mjs                   # Tailwind configuration
 ├── playwright.config.ts                  # Playwright configuration
 ├── next.config.mjs                       # Next.js configuration
+├── open-next.config.ts                   # OpenNext Cloudflare configuration
+├── wrangler.jsonc                        # Cloudflare Workers configuration
 └── package.json                          # Dependencies
 ```
 
@@ -160,8 +172,11 @@ builds use the same toolchain locally and in Cloudflare.
 2. Go to [Vercel](https://vercel.com) and import your repository
 
 3. Configure environment variables in Vercel dashboard:
-   - `NEXT_PUBLIC_STRIPE_MONDAY_2_LINK`
-   - `NEXT_PUBLIC_STRIPE_WEDNESDAY_2_LINK`
+   - `NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK`
+   - `NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK`
+   - `NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK`
+   - `NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK`
+   - `NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK`
    - `NEXT_PUBLIC_HERO_VIDEO_URL`
    - `NEXT_PUBLIC_SITE_URL`
    - `NEXT_PUBLIC_OG_IMAGE_URL`
@@ -172,13 +187,13 @@ builds use the same toolchain locally and in Cloudflare.
 
 The website includes comprehensive E2E tests for:
 
-- ✅ Hero section and CTA functionality
+- ✅ Hero section and CTA scroll functionality
 - ✅ All content sections visibility
-- ✅ Modal for group selection
+- ✅ Course schedule, slots, and registration link states
+- ✅ Design-system styling boundaries
 - ✅ Responsive design on mobile
-- ✅ Contact information
+- ✅ Contact information in footer
 - ✅ Metadata and SEO
-- ✅ Legal pages (Privacy Policy & Terms)
 
 Run tests:
 
