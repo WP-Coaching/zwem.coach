@@ -20,6 +20,8 @@ const layouts = {
   threeColumn: 'grid md:grid-cols-3 gap-8 max-w-5xl mx-auto',
   wideTwoColumn: 'max-w-5xl mx-auto grid lg:grid-cols-2 gap-8',
   narrow: 'max-w-4xl mx-auto',
+  compact: 'max-w-xl mx-auto',
+  medium: 'max-w-2xl mx-auto',
   twoColumn: 'grid md:grid-cols-2 gap-8',
 }
 

@@ -32,3 +32,27 @@ test('pages and sections compose design-system styles', async () => {
     })
   )
 })
+
+const MIN_TOP_LEVEL_SECTIONS = 3
+
+;['/', '/vilvoorde', '/aalst'].forEach(route => {
+  test(`adjacent sections alternate background on ${route}`, async ({
+    page,
+  }) => {
+    await page.goto(route)
+    const backgrounds = await page
+      .locator('main > header, main > section, main > footer')
+      .evaluateAll(elements =>
+        elements.map(el => {
+          const style = getComputedStyle(el)
+          return `${style.backgroundColor}|${style.backgroundImage}`
+        })
+      )
+    expect(backgrounds.length).toBeGreaterThanOrEqual(MIN_TOP_LEVEL_SECTIONS)
+    backgrounds.slice(1).forEach((background, index) => {
+      expect(background, `${route} section ${index + 1}`).not.toBe(
+        backgrounds[index]
+      )
+    })
+  })
+})
