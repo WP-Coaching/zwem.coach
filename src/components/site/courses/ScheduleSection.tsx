@@ -1,34 +1,34 @@
 'use client'
 
-import type {
-  periods as periodsData,
-  venue as venueData,
-} from '@/content/home-content'
-
+import { useHydrated } from '@/lib/use-hydrated'
 import { Section, Layout } from '@/components/design-system/Layout'
-
 import {
   CourseContent,
   VenueLink,
+  type CoursePeriod,
 } from '@/components/site/courses/CourseContent'
 import { Card } from '@/components/design-system/Card'
 import { SectionHeading } from '@/components/design-system/SectionHeading'
 import { Container } from '@/components/design-system/Content'
 
-const SCHEDULE_CARD_STAGGER_SECONDS = 0.2
-
 export default function ScheduleSection({
   periods,
   venue,
+  title = 'Trainingsreeksen 2026-2027',
+  subtitle = '2 verschillende periodes van telkens 10 lessen',
 }: {
-  periods: typeof periodsData
-  venue: typeof venueData
+  periods: (CoursePeriod & { id: string; startDate: string })[]
+  venue: { name: string; href: string }
+  title?: string
+  subtitle?: string
 }) {
+  const hydrated = useHydrated()
+
   return (
     <Section surface="tint" id="courses">
       <Container>
-        <SectionHeading title="Trainingsreeksen 2026-2027">
-          2 verschillende periodes van telkens 10 lessen
+        <SectionHeading title={title} animated={false}>
+          {subtitle}
           <br />
           <VenueLink
             href={venue.href}
@@ -40,21 +40,13 @@ export default function ScheduleSection({
         </SectionHeading>
 
         <Layout variant="wideTwoColumn">
-          {periods.map((period, index) => {
-            const isFuture = new Date() < new Date(period.startDate)
+          {periods.map(period => {
+            const isFuture = hydrated
+              ? new Date() < new Date(period.startDate)
+              : null
 
             return (
-              <Card
-                key={period.id}
-                initial={{ opacity: 0, translateY: 20 }}
-                whileInView={{ opacity: 1, translateY: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * SCHEDULE_CARD_STAGGER_SECONDS,
-                }}
-                variant="interactive"
-              >
+              <Card key={period.id} variant="interactive">
                 <CourseContent period={period} isFuture={isFuture} />
               </Card>
             )

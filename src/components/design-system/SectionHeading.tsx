@@ -6,13 +6,15 @@ import type { ReactNode } from 'react'
 export function SectionHeading({
   title,
   children,
+  animated = true,
 }: {
   title: ReactNode
   children?: ReactNode
+  animated?: boolean
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, translateY: 20 }}
+      initial={animated ? { opacity: 0, translateY: 20 } : false}
       whileInView={{ opacity: 1, translateY: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
