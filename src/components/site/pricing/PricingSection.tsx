@@ -26,8 +26,8 @@ export default function PricingSection({
   starterPackagePrice,
 }: {
   requiredGear: typeof requiredGearData
-  starterPackageGear: typeof starterPackageGearData
-  starterPackagePrice: string
+  starterPackageGear?: typeof starterPackageGearData
+  starterPackagePrice?: string
 }) {
   return (
     <Section surface="white" id="prijs">
@@ -35,7 +35,11 @@ export default function PricingSection({
         <SectionHeading title="Benodigdheden" />
 
         <Layout variant="narrow">
-          <Layout variant="twoColumn">
+          <Layout
+            variant={
+              starterPackageGear && starterPackagePrice ? 'twoColumn' : 'medium'
+            }
+          >
             {/* Required Gear */}
             <Card
               initial={{ opacity: 0, translateX: -20 }}
@@ -45,41 +49,56 @@ export default function PricingSection({
               variant="outlined"
             >
               <CardHeader>
-                <CardTitle>🎒 Benodigdheden</CardTitle>
+                <CardTitle>
+                  {starterPackageGear && starterPackagePrice
+                    ? '🎒 Benodigdheden'
+                    : '🎒 Zelf mee te brengen'}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription tone="muted">
-                  Zelf te voorzien voor de lessen:
-                </CardDescription>
-                <GearList items={requiredGear} variant="required" />
+                {starterPackageGear && starterPackagePrice && (
+                  <CardDescription tone="muted">
+                    Zelf te voorzien voor de lessen:
+                  </CardDescription>
+                )}
+                <GearList
+                  items={requiredGear}
+                  variant="required"
+                  columns={
+                    starterPackageGear && starterPackagePrice
+                      ? 'one'
+                      : 'responsiveTwo'
+                  }
+                />
               </CardContent>
             </Card>
 
-            {/* Starter Package */}
-            <Card
-              initial={{ opacity: 0, translateX: 20 }}
-              whileInView={{ opacity: 1, translateX: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              variant="accent"
-            >
-              <CardHeader>
-                <CardTitle>📦 Optioneel startpakket</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>
-                  Heb je nog geen materiaal? Koop een startpakket bij
-                  inschrijving:
-                </CardDescription>
-                <GearList items={starterPackageGear} variant="included" />
-              </CardContent>
-              <CardFooter>
-                <PriceSummary
-                  price={starterPackagePrice}
-                  caption="Bij inschrijving"
-                />
-              </CardFooter>
-            </Card>
+            {starterPackageGear && starterPackagePrice && (
+              <Card
+                initial={{ opacity: 0, translateX: 20 }}
+                whileInView={{ opacity: 1, translateX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                variant="accent"
+              >
+                <CardHeader>
+                  <CardTitle>📦 Optioneel startpakket</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>
+                    Heb je nog geen materiaal? Koop een startpakket bij
+                    inschrijving:
+                  </CardDescription>
+                  <GearList items={starterPackageGear} variant="included" />
+                </CardContent>
+                <CardFooter>
+                  <PriceSummary
+                    price={starterPackagePrice}
+                    caption="Bij inschrijving"
+                  />
+                </CardFooter>
+              </Card>
+            )}
           </Layout>
         </Layout>
       </Container>
