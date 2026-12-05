@@ -26,9 +26,39 @@ test('pages and sections compose design-system styles', async () => {
   )
   expect(pages.length).toBeGreaterThan(0)
   expect(sections.length).toBeGreaterThan(0)
+  const compositions = [
+    'src/components/site/locations/LocationCards.tsx',
+    'src/components/site/locations/LocationHeader.tsx',
+    'src/components/site/locations/LegacyAnchors.tsx',
+    'src/components/site/courses/LocationSwitcher.tsx',
+  ]
   await Promise.all(
-    [...pages, ...sections].map(async path => {
+    [...pages, ...sections, ...compositions].map(async path => {
       expect(await readFile(path, 'utf8'), path).not.toMatch(/\bclassName\s*=/)
     })
   )
+})
+
+const MIN_TOP_LEVEL_SECTIONS = 3
+
+;['/', '/vilvoorde', '/aalst'].forEach(route => {
+  test(`adjacent sections alternate background on ${route}`, async ({
+    page,
+  }) => {
+    await page.goto(route)
+    const backgrounds = await page
+      .locator('main > header, main > section, main > footer')
+      .evaluateAll(elements =>
+        elements.map(el => {
+          const style = getComputedStyle(el)
+          return `${style.backgroundColor}|${style.backgroundImage}`
+        })
+      )
+    expect(backgrounds.length).toBeGreaterThanOrEqual(MIN_TOP_LEVEL_SECTIONS)
+    backgrounds.slice(1).forEach((background, index) => {
+      expect(background, `${route} section ${index + 1}`).not.toBe(
+        backgrounds[index]
+      )
+    })
+  })
 })

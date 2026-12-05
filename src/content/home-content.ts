@@ -105,7 +105,8 @@ export const heroContent = {
   logoAlt: 'zwem.coach',
   title: 'Technieklessen crawl Vilvoorde',
   subtitle: 'Met Olympische expertise van Pieter Timmers en Ward Pellegrims',
-  description: 'Van beginners tot gevorderden.',
+  description:
+    'Crawlcoaching in Vilvoorde voor beginners en gevorderden, en technieklessen in Aalst.',
   action: {
     label: 'Lessenreeks',
     detail: 'Vanaf januari 2027',
