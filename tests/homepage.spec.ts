@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test'
 test.describe('zwem.coach Homepage', () => {
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'))
-    await page.goto('/')
+    await page.goto('/vilvoorde')
   })
 
   test('should display the hero section with correct title', async ({
     page,
   }) => {
     await expect(
-      page.getByRole('heading', { name: /zwem\.coach/i }).first()
+      page.getByRole('link', { name: 'zwem.coach', exact: true }).first()
     ).toBeVisible()
     await expect(
       page.getByText(/Technieklessen Crawl Vilvoorde/i).first()
@@ -26,10 +26,10 @@ test.describe('zwem.coach Homepage', () => {
     page,
   }) => {
     await expect(
-      page.getByRole('button', { name: /Lessenreeks.*Vanaf januari 2027/i })
-    ).toHaveAttribute('type', 'button')
+      page.getByRole('link', { name: /Lessenreeks.*Vanaf januari 2027/i })
+    ).toHaveAttribute('href', '#courses')
     await expect(
-      page.getByRole('button', { name: /Lessenreeks.*Vanaf januari 2027/i })
+      page.getByRole('link', { name: /Lessenreeks.*Vanaf januari 2027/i })
     ).toBeVisible()
   })
 
@@ -121,8 +121,26 @@ test.describe('zwem.coach Homepage', () => {
     ).toBeVisible()
   })
 
-  test('should have contact information in footer', async ({ page }) => {
-    await expect(page.getByText(/info@zwem.coach/i)).toBeVisible()
+  test('should have contact and both locations in footer', async ({ page }) => {
+    await expect(page.getByText(/info@zwem\.coach/i)).toBeVisible()
+    const footer = page.locator('footer')
+    await expect(footer.getByText(/1800 Vilvoorde/i)).toBeVisible()
+    await expect(footer.getByText(/9300 Aalst/i)).toBeVisible()
+    await expect(
+      footer.getByRole('link', { name: 'Aalst', exact: true })
+    ).toHaveAttribute('href', '/aalst')
+  })
+
+  test('links to the Aalst page from the course section', async ({ page }) => {
+    const link = page
+      .getByRole('navigation', { name: 'Leslocaties' })
+      .getByRole('link', { name: 'Aalst' })
+    await expect(link).toHaveAttribute('href', '/aalst')
+    await link.click()
+    await expect(page).toHaveURL(/\/aalst$/)
+    await expect(
+      page.getByRole('heading', { name: /Technieklessen crawl Aalst/i })
+    ).toBeVisible()
   })
 
   test('should be responsive on mobile', async ({ page }) => {
@@ -130,10 +148,10 @@ test.describe('zwem.coach Homepage', () => {
 
     // Check if main elements are still visible
     await expect(
-      page.getByRole('heading', { name: /zwem\.coach/i }).first()
+      page.getByRole('link', { name: 'zwem.coach', exact: true }).first()
     ).toBeVisible()
     await expect(
-      page.getByRole('button', { name: /Lessenreeks.*Vanaf januari 2027/i })
+      page.getByRole('link', { name: /Lessenreeks.*Vanaf januari 2027/i })
     ).toBeVisible()
   })
 

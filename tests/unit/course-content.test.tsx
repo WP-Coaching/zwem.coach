@@ -82,3 +82,20 @@ test('a course without slots does not show a lesson or registration state', () =
   expect(html).not.toContain('Lesmomenten')
   expect(html).not.toContain('Inschrijvingen openen binnenkort')
 })
+
+test('Aalst slots without a link do not imply they are full after the start', () => {
+  const slots = period.slots.map(({ href: _href, ...slot }) => slot)
+  const html = renderToStaticMarkup(
+    <CourseContent
+      period={{
+        ...period,
+        slots,
+        unavailableLabel: 'Inschrijving niet beschikbaar',
+      }}
+      isFuture={false}
+    />
+  )
+  expect(html).toContain('Dinsdag: Inschrijving niet beschikbaar')
+  expect(html).toContain('Vrijdag: Inschrijving niet beschikbaar')
+  expect(html).not.toContain('Volzet')
+})

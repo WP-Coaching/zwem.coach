@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { locations } from '@/content/locations'
 import { Container } from '@/components/design-system/Content'
 
 export default function Footer() {
@@ -28,9 +29,21 @@ export default function Footer() {
               <h3 className="font-display font-semibold text-xl mb-3">
                 zwem.coach
               </h3>
-              <p className="text-gray-400 text-sm">
-                Technieklessen Crawl Vilvoorde
-              </p>
+              <p className="text-gray-400 text-sm mb-3">Technieklessen crawl</p>
+              <nav
+                aria-label="Locatiepagina's"
+                className="flex flex-wrap justify-center md:justify-start gap-4 text-sm"
+              >
+                {locations.map(location => (
+                  <Link
+                    key={location.id}
+                    href={location.href}
+                    className="text-gray-400 hover:text-athletic-accent transition-colors underline underline-offset-4"
+                  >
+                    {location.name}
+                  </Link>
+                ))}
+              </nav>
             </div>
 
             <div>
@@ -92,22 +105,31 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4 className="font-display font-semibold mb-3">Locatie</h4>
-              <p className="text-gray-400 text-sm">
-                Zwembad &apos;t Zeepaardje
-                <br />
-                Heldenplein 13
-                <br />
-                1800 Vilvoorde
-              </p>
+              <h4 className="font-display font-semibold mb-3">Locaties</h4>
+              <div className="space-y-4 text-gray-400 text-sm">
+                {locations.map(location => (
+                  <div key={location.id}>
+                    <Link
+                      href={location.href}
+                      className="font-semibold text-white hover:text-athletic-accent transition-colors"
+                    >
+                      {location.pool}
+                    </Link>
+                    <p>
+                      {location.address[0]}
+                      <br />
+                      {location.address[1]}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="mt-8 pt-8 border-t border-gray-700 text-center md:text-left text-sm text-gray-500 md:flex md:items-center md:justify-between md:gap-6">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <span className="block md:inline">
-                © {new Date().getFullYear()} zwem.coach - Alle rechten
-                voorbehouden
+                © zwem.coach - Alle rechten voorbehouden
               </span>
               <span className="hidden md:inline text-gray-600">•</span>
               <span>
