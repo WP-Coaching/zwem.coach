@@ -102,7 +102,7 @@ export function HeroLayout({
                   height={150}
                   style={{ height: 'auto' }}
                   className="w-80 md:w-[600px] h-auto drop-shadow-lg"
-                  priority
+                  preload
                 />
               </span>
               <span className="text-3xl md:text-5xl lg:text-7xl text-athletic-accent block break-words">
