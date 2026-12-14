@@ -1,32 +1,18 @@
-import {
-  periods,
-  venue,
-  features,
-  requiredGear,
-  starterPackageGear,
-  starterPackagePrice,
-  heroContent,
-} from '@/content/home-content'
 import { PageMain } from '@/components/design-system/Content'
 import HeroSection from '@/components/site/hero/HeroSection'
-import ProgramSection from '@/components/site/program/ProgramSection'
 import CoachesSection from '@/components/site/coaches/CoachesSection'
-import ScheduleSection from '@/components/site/courses/ScheduleSection'
-import PricingSection from '@/components/site/pricing/PricingSection'
 import Footer from '@/components/site/layout/Footer'
+import { LocationCards } from '@/components/site/locations/LocationCards'
+import { LegacyAnchors } from '@/components/site/locations/LegacyAnchors'
+import { landingHero } from '@/content/locations'
 
 export default function Home() {
   return (
     <PageMain>
-      <HeroSection content={heroContent} />
+      <LegacyAnchors />
+      <HeroSection content={landingHero} />
+      <LocationCards />
       <CoachesSection />
-      <ProgramSection features={features} />
-      <ScheduleSection periods={periods} venue={venue} />
-      <PricingSection
-        requiredGear={requiredGear}
-        starterPackageGear={starterPackageGear}
-        starterPackagePrice={starterPackagePrice}
-      />
       <Footer />
     </PageMain>
   )

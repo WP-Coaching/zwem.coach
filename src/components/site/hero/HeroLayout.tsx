@@ -88,11 +88,7 @@ export function HeroLayout({
 
       <Container className="py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, translateY: 20 }}
-            animate={{ opacity: 1, translateY: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 drop-shadow-lg">
               <span className="mb-4 flex justify-center">
                 <Image
@@ -114,23 +110,12 @@ export function HeroLayout({
               {subtitle}
             </p>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-lg md:text-xl text-athletic-accent font-display font-semibold mb-8 drop-shadow-md"
-            >
+            <p className="text-lg md:text-xl text-athletic-accent font-display font-semibold mb-8 drop-shadow-md">
               {description}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, translateY: 20 }}
-              animate={{ opacity: 1, translateY: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-            >
-              {action}
-            </motion.div>
-          </motion.div>
+            {action}
+          </div>
         </div>
       </Container>
 

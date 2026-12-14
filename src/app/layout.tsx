@@ -35,9 +35,9 @@ const siteUrl = getSiteUrl()
 const ogImageUrl = getOgImageUrl()
 
 export const metadata: Metadata = {
-  title: 'zwem.coach | Technieklessen Crawl Vilvoorde',
+  title: 'zwem.coach | Technieklessen Crawl',
   description:
-    'Technieklessen crawl zwemmen met Olympische expertise van Pieter Timmers en Ward Pellegrims in Vilvoorde. Van beginners tot gevorderden. 10 wekelijkse sessies voor alle niveaus.',
+    'Technieklessen crawl zwemmen met Olympische expertise van Pieter Timmers en Ward Pellegrims in Vilvoorde en Aalst. Ontdek onze lessen en locaties.',
   keywords: [
     'zwemmen',
     'crawl',
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'zwem.coach | Technieklessen Crawl Vilvoorde',
+    title: 'zwem.coach | Technieklessen Crawl',
     description:
       'Technieklessen crawl zwemmen met Olympische expertise van Pieter Timmers en Ward Pellegrims. Van beginners tot gevorderden.',
     url: siteUrl,
@@ -82,13 +82,13 @@ export const metadata: Metadata = {
         url: ogImageUrl,
         width: 1200,
         height: 630,
-        alt: 'zwem.coach - Technieklessen Crawl Vilvoorde',
+        alt: 'zwem.coach - Technieklessen Crawl',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'zwem.coach | Technieklessen Crawl Vilvoorde',
+    title: 'zwem.coach | Technieklessen Crawl',
     description:
       'Technieklessen crawl zwemmen met Olympische expertise van Pieter Timmers en Ward Pellegrims. Van beginners tot gevorderden.',
     images: [ogImageUrl],
