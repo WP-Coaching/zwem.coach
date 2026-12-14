@@ -1,5 +1,6 @@
 'use client'
 
+import type { ComponentProps } from 'react'
 import { Section, Layout } from '@/components/design-system/Layout'
 
 import {
@@ -15,9 +16,13 @@ import {
 import { SectionHeading } from '@/components/design-system/SectionHeading'
 import { Container } from '@/components/design-system/Content'
 
-export default function CoachesSection() {
+export default function CoachesSection({
+  surface = 'white',
+}: {
+  surface?: ComponentProps<typeof Section>['surface']
+} = {}) {
   return (
-    <Section surface="white" id="coaches">
+    <Section surface={surface} id="coaches">
       <Container>
         <SectionHeading title="Coaches">
           Train met Olympisch talent en expertise van het hoogste niveau

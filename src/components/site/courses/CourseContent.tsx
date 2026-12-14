@@ -2,7 +2,7 @@ import { LessonSlot } from './LessonSlot'
 import { RegistrationAction } from './RegistrationAction'
 import type { ComponentProps } from 'react'
 
-type CoursePeriod = {
+export type CoursePeriod = {
   title: string
   subtitle: string
   price: string | null
@@ -11,6 +11,7 @@ type CoursePeriod = {
   datesSub: string | null
   venue: { name: string; href: string }
   groupSize: string
+  unavailableLabel?: string
   slots: {
     id: string
     day: string
@@ -25,7 +26,7 @@ export function CourseContent({
   isFuture,
 }: {
   period: CoursePeriod
-  isFuture: boolean
+  isFuture: boolean | null
 }) {
   const isAnyOpen = period.slots.some(slot => !!slot.href)
   return (
@@ -106,12 +107,22 @@ export function CourseContent({
 
         {period.slots.length > 0 && (
           <div className="pt-8 space-y-3">
-            {!isAnyOpen && isFuture && (
+            {!isAnyOpen && isFuture !== false && (
               <div className="block w-full bg-ocean-50 text-athletic-primary px-4 py-3 rounded-lg font-display font-semibold text-center border-2 border-ocean-100">
-                Inschrijvingen openen binnenkort
+                {isFuture === null ? (
+                  <>
+                    Voor de inschrijfstatus,{' '}
+                    <a href="mailto:info@zwem.coach" className="underline">
+                      contacteer ons
+                    </a>
+                    .
+                  </>
+                ) : (
+                  'Inschrijvingen openen binnenkort'
+                )}
               </div>
             )}
-            {(isAnyOpen || !isFuture) &&
+            {(isAnyOpen || isFuture === false) &&
               period.slots.map(slot => (
                 <RegistrationAction key={slot.id} href={slot.href}>
                   {(() => {
@@ -127,7 +138,7 @@ export function CourseContent({
                     const label = `${slot.day}${repeatedDay ? ` ${slot.time}` : ''}${repeatedTime ? ` ${slot.description}` : ''}`
                     return slot.href
                       ? `Inschrijven ${label}`
-                      : `${label}: Volzet`
+                      : `${label}: ${period.unavailableLabel ?? 'Volzet'}`
                   })()}
                 </RegistrationAction>
               ))}

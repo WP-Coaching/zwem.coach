@@ -79,9 +79,15 @@ NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK=https://buy.stripe.com/your-jan-mrt-monda
 NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK=https://buy.stripe.com/your-jan-mrt-wednesday-link
 NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK=https://buy.stripe.com/your-apr-jun-monday-link
 NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK=https://buy.stripe.com/your-apr-jun-wednesday-link
+NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK=
+NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK=
+NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK=
+NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK=
 NEXT_PUBLIC_HERO_VIDEO_URL=https://your-vercel-blob-url.vercel-storage.com/your-video.mp4
 NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK=https://buy.stripe.com/your-open-water-link
 ```
+
+Leave the Aalst Stripe values empty until the real Payment Links are available. The related registration buttons remain unavailable until each value is set.
 
 ## Scripts
 
@@ -181,6 +187,10 @@ builds use the same toolchain locally and in Cloudflare.
    - `NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK`
    - `NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK`
    - `NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK`
+   - `NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK`
+   - `NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK`
+   - `NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK`
+   - `NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK`
    - `NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK`
    - `NEXT_PUBLIC_HERO_VIDEO_URL`
    - `NEXT_PUBLIC_SITE_URL`
