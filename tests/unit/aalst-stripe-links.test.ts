@@ -48,6 +48,18 @@ it('marks present but empty Aalst links as configured and full', async () => {
   ).toEqual([true, true, true, true])
 })
 
+it('treats whitespace-only Aalst values as configured and full', async () => {
+  stripeLinks.forEach(([name]) => vi.stubEnv(name, '   '))
+  const { aalstPeriods } = await import('@/content/aalst-content')
+
+  expect(
+    aalstPeriods.flatMap(period => period.slots.map(slot => slot.href))
+  ).toEqual(['', '', '', ''])
+  expect(
+    aalstPeriods.flatMap(period => period.slots.map(slot => slot.configured))
+  ).toEqual([true, true, true, true])
+})
+
 it('marks absent Aalst links as not yet open', async () => {
   stripeLinks.forEach(([name]) => vi.stubEnv(name, undefined))
   const { aalstPeriods } = await import('@/content/aalst-content')
@@ -85,4 +97,30 @@ it('tracks absent, empty, and live links for every Vilvoorde Stripe slot', async
     [homeLinkValues[2], true],
     [homeLinkValues[3], true],
   ])
+})
+
+it('treats whitespace-only Vilvoorde values as full', async () => {
+  const homeLinks = [
+    'NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK',
+    'NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK',
+    'NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK',
+    'NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK',
+  ]
+  homeLinks.forEach(name => vi.stubEnv(name, '  '))
+  const { periods } = await import('@/content/home-content')
+  const slots = periods.flatMap(period => period.slots)
+
+  expect(slots.map(slot => [slot.href, slot.configured])).toEqual([
+    ['', true],
+    ['', true],
+    ['', true],
+    ['', true],
+  ])
+})
+
+it('trims whitespace around configured Vilvoorde Stripe URLs', async () => {
+  vi.stubEnv('NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK', ' https://buy.stripe.com/link ')
+  const { periods } = await import('@/content/home-content')
+
+  expect(periods[0].slots[0].href).toBe('https://buy.stripe.com/link')
 })

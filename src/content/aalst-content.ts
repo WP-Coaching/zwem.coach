@@ -42,7 +42,7 @@ export const aalstPeriods = [
         day: 'Maandag',
         time: '06u45 – 07u45',
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK !==
           undefined,
@@ -52,7 +52,7 @@ export const aalstPeriods = [
         day: 'Maandag',
         time: '07u45 – 08u45',
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK !==
           undefined,
@@ -76,7 +76,7 @@ export const aalstPeriods = [
         day: 'Maandag',
         time: '06u45 – 07u45',
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK !==
           undefined,
@@ -86,7 +86,7 @@ export const aalstPeriods = [
         day: 'Maandag',
         time: '07u45 – 08u45',
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK !==
           undefined,

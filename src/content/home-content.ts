@@ -23,7 +23,7 @@ export const periods = [
         day: 'Maandag',
         time: lessonTime,
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK !== undefined,
       },
@@ -32,7 +32,7 @@ export const periods = [
         day: 'Woensdag',
         time: lessonTime,
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK !== undefined,
       },
@@ -55,7 +55,7 @@ export const periods = [
         day: 'Maandag',
         time: lessonTime,
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK !== undefined,
       },
@@ -64,7 +64,7 @@ export const periods = [
         day: 'Woensdag',
         time: lessonTime,
         description: lessonDescription,
-        href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK,
+        href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK?.trim(),
         configured:
           process.env.NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK !== undefined,
       },
