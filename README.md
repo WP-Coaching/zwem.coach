@@ -82,7 +82,7 @@ NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK=https://buy.stripe.com/your-apr-jun-we
 NEXT_PUBLIC_HERO_VIDEO_URL=https://your-vercel-blob-url.vercel-storage.com/your-video.mp4
 ```
 
-For every course registration slot, the environment variable controls its status: omit the variable while registration is not open, set it to an empty value when the session is full, or provide its Stripe Payment Link to enable registration. This applies to both Vilvoorde and Aalst slots. The Aalst variables are intentionally omitted from this example because those registrations have not opened yet. The separate open-water training event was removed and its Stripe variable is no longer used.
+For every course registration slot, the environment variable controls its status: omit the variable while registration is not open, set it to an empty value when the session is full, or provide its Stripe Payment Link to enable registration. This applies to both Vilvoorde and Aalst slots. The Aalst variables are omitted from this example; they use the same three states described above. The separate open-water training event was removed and its Stripe variable is no longer used.
 
 ## Scripts
 
