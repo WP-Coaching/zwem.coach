@@ -79,15 +79,10 @@ NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK=https://buy.stripe.com/your-jan-mrt-monda
 NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK=https://buy.stripe.com/your-jan-mrt-wednesday-link
 NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK=https://buy.stripe.com/your-apr-jun-monday-link
 NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK=https://buy.stripe.com/your-apr-jun-wednesday-link
-NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0645_LINK=
-NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK=
-NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK=
-NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK=
 NEXT_PUBLIC_HERO_VIDEO_URL=https://your-vercel-blob-url.vercel-storage.com/your-video.mp4
-NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK=https://buy.stripe.com/your-open-water-link
 ```
 
-For every course registration slot, the environment variable controls its status: omit the variable while registration is not open, set it to an empty value when the session is full, or provide its Stripe Payment Link to enable registration. This applies to both Vilvoorde and Aalst slots. The separate open-water training link is not a course registration slot.
+For every course registration slot, the environment variable controls its status: omit the variable while registration is not open, set it to an empty value when the session is full, or provide its Stripe Payment Link to enable registration. This applies to both Vilvoorde and Aalst slots. The Aalst variables are intentionally omitted from this example because those registrations have not opened yet. The separate open-water training event was removed and its Stripe variable is no longer used.
 
 ## Scripts
 
@@ -191,7 +186,6 @@ builds use the same toolchain locally and in Cloudflare.
    - `NEXT_PUBLIC_STRIPE_AALST_FEB_APR_MONDAY_0745_LINK`
    - `NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0645_LINK`
    - `NEXT_PUBLIC_STRIPE_AALST_MAY_JUN_MONDAY_0745_LINK`
-   - `NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK`
    - `NEXT_PUBLIC_HERO_VIDEO_URL`
    - `NEXT_PUBLIC_SITE_URL`
    - `NEXT_PUBLIC_OG_IMAGE_URL`
