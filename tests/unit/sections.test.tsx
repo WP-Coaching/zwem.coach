@@ -6,7 +6,7 @@ import ProgramSection from '@/components/site/program/ProgramSection'
 
 afterEach(() => vi.useRealTimers())
 
-it('renders a neutral registration state before hydration regardless of date', () => {
+it('renders upcoming registration state before hydration regardless of date', () => {
   vi.useFakeTimers()
   vi.setSystemTime(new Date('2026-06-01T12:00:00Z'))
   const venue = { name: 'local pool', href: 'https://example.com/pool' }
@@ -37,8 +37,8 @@ it('renders a neutral registration state before hydration regardless of date', (
     )
   const future = render('2027-01-01')
   expect(future).toContain('Local pool')
-  expect(future).toContain('Voor de inschrijfstatus')
-  expect(render('2025-01-01')).toContain('Voor de inschrijfstatus')
+  expect(future).toContain('Inschrijvingen openen binnenkort')
+  expect(render('2025-01-01')).toContain('Inschrijvingen openen binnenkort')
 })
 
 it('renders supplied equipment, package price and program features', () => {

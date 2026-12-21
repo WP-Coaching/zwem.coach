@@ -24,6 +24,8 @@ export const periods = [
         time: lessonTime,
         description: lessonDescription,
         href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK,
+        configured:
+          process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_MONDAY_LINK !== undefined,
       },
       {
         id: 'wednesday',
@@ -31,6 +33,8 @@ export const periods = [
         time: lessonTime,
         description: lessonDescription,
         href: process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK,
+        configured:
+          process.env.NEXT_PUBLIC_STRIPE_JAN_MRT_WEDNESDAY_LINK !== undefined,
       },
     ],
     startDate: '2027-01-11',
@@ -52,6 +56,8 @@ export const periods = [
         time: lessonTime,
         description: lessonDescription,
         href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK,
+        configured:
+          process.env.NEXT_PUBLIC_STRIPE_APR_JUN_MONDAY_LINK !== undefined,
       },
       {
         id: 'wednesday',
@@ -59,6 +65,8 @@ export const periods = [
         time: lessonTime,
         description: lessonDescription,
         href: process.env.NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK,
+        configured:
+          process.env.NEXT_PUBLIC_STRIPE_APR_JUN_WEDNESDAY_LINK !== undefined,
       },
     ],
     startDate: '2027-04-12',

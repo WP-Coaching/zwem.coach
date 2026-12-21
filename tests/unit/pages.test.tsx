@@ -29,7 +29,7 @@ it('renders the Aalst page with courses, audience, FAQ and canonical URL', () =>
   expect(html).toContain('Kies jouw reeks in Aalst (Techniekgroep)')
   expect(html).toContain('Februari – April 2027')
   expect(html).toContain('Mei – Juni 2027')
-  expect(html).toContain('Voor de inschrijfstatus')
+  expect(html).toContain('Inschrijvingen openen binnenkort')
   expect(html).toContain('Voor wie is de Techniekgroep?')
   expect(html).toContain('Veelgestelde vragen')
   expect(html).toContain('Optioneel startpakket')
