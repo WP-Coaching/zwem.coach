@@ -18,17 +18,20 @@ const period = {
       time: '9u - 10u',
       description: 'Beginners',
       href: 'https://example.com/register',
+      configured: true,
     },
     {
       id: 'friday',
       day: 'Vrijdag',
       time: '18u - 19u',
       description: 'Advanced',
+      href: '',
+      configured: true,
     },
   ],
 }
 
-test('course content renders the supplied venue and arbitrary lesson slots', () => {
+test('course content renders a link as open and an empty configured link as full', () => {
   const html = renderToStaticMarkup(
     <CourseContent period={period} isFuture={false} />
   )
@@ -42,12 +45,12 @@ test('course content renders the supplied venue and arbitrary lesson slots', () 
   expect(html).toContain('https://example.com/register')
 })
 
-test('future courses with no open slots show the upcoming message', () => {
-  const slots = period.slots.map(({ href: _href, ...slot }) => slot)
+test('an absent link shows that registration opens soon', () => {
+  const slots = [{ ...period.slots[0], href: undefined, configured: false }]
   const html = renderToStaticMarkup(
     <CourseContent period={{ ...period, slots }} isFuture />
   )
-  expect(html).toContain('Inschrijvingen openen binnenkort')
+  expect(html).toContain('Dinsdag: Inschrijvingen openen binnenkort')
   expect(html).not.toContain('Volzet')
 })
 
@@ -59,6 +62,7 @@ test('same-day lessons have distinct registration names', () => {
       time: '9u - 10u',
       description: 'Beginners',
       href: 'https://example.com/morning',
+      configured: true,
     },
     {
       id: 'evening',
@@ -66,6 +70,7 @@ test('same-day lessons have distinct registration names', () => {
       time: '18u - 19u',
       description: 'Advanced',
       href: 'https://example.com/evening',
+      configured: true,
     },
   ]
   const html = renderToStaticMarkup(
@@ -81,21 +86,4 @@ test('a course without slots does not show a lesson or registration state', () =
   )
   expect(html).not.toContain('Lesmomenten')
   expect(html).not.toContain('Inschrijvingen openen binnenkort')
-})
-
-test('Aalst slots without a link do not imply they are full after the start', () => {
-  const slots = period.slots.map(({ href: _href, ...slot }) => slot)
-  const html = renderToStaticMarkup(
-    <CourseContent
-      period={{
-        ...period,
-        slots,
-        unavailableLabel: 'Inschrijving niet beschikbaar',
-      }}
-      isFuture={false}
-    />
-  )
-  expect(html).toContain('Dinsdag: Inschrijving niet beschikbaar')
-  expect(html).toContain('Vrijdag: Inschrijving niet beschikbaar')
-  expect(html).not.toContain('Volzet')
 })

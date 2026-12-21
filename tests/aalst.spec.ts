@@ -52,10 +52,10 @@ test.describe('zwem.coach Aalst Page', () => {
     await expect(page.getByText(/07u45 – 08u45/i).first()).toBeVisible()
     await expect(
       page.getByText(/Inschrijvingen openen binnenkort/i)
-    ).toHaveCount(2)
+    ).toHaveCount(4)
   })
 
-  test('does not claim registration is full when links are missing after a series starts', async ({
+  test('shows upcoming status for every missing link after a series starts', async ({
     page,
   }) => {
     page.on('pageerror', error => {
@@ -63,7 +63,9 @@ test.describe('zwem.coach Aalst Page', () => {
     })
     await page.clock.setFixedTime(new Date('2027-05-04T12:00:00Z'))
     await page.reload()
-    await expect(page.getByText(/Inschrijving niet beschikbaar/)).toHaveCount(4)
+    await expect(
+      page.getByText(/Inschrijvingen openen binnenkort/i)
+    ).toHaveCount(4)
     await expect(page.getByText(/Volzet/)).toHaveCount(0)
     await expect(
       page.getByRole('heading', { name: /Optioneel startpakket/i })
@@ -115,13 +117,13 @@ test.describe('zwem.coach Aalst Page', () => {
 test.describe('Aalst zonder JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('shows a contact option for registration status', async ({ page }) => {
+  test('shows the upcoming status without JavaScript', async ({ page }) => {
     await page.goto('/aalst')
-    const contact = page
+    const status = page
       .locator('#courses')
-      .getByRole('link', { name: 'contacteer ons' })
-    await expect(contact).toHaveCount(2)
-    await expect(contact.first()).toBeVisible()
+      .getByText(/Inschrijvingen openen binnenkort/i)
+    await expect(status).toHaveCount(4)
+    await expect(status.first()).toBeVisible()
     const heading = page.getByRole('heading', {
       name: /Kies jouw reeks in Aalst/,
     })
@@ -140,11 +142,7 @@ test.describe('Aalst zonder JavaScript', () => {
     }
     expect(await heading.evaluate(isOpaque)).toBe(true)
     expect(await venue.evaluate(isOpaque)).toBe(true)
-    expect(await contact.first().evaluate(isOpaque)).toBe(true)
-    await expect(contact.first()).toHaveAttribute(
-      'href',
-      'mailto:info@zwem.coach'
-    )
+    expect(await status.first().evaluate(isOpaque)).toBe(true)
   })
 })
 

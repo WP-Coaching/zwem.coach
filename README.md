@@ -87,7 +87,7 @@ NEXT_PUBLIC_HERO_VIDEO_URL=https://your-vercel-blob-url.vercel-storage.com/your-
 NEXT_PUBLIC_STRIPE_OPEN_WATER_TRAINING_LINK=https://buy.stripe.com/your-open-water-link
 ```
 
-Leave the Aalst Stripe values empty until the real Payment Links are available. The related registration buttons remain unavailable until each value is set.
+For every course registration slot, the environment variable controls its status: omit the variable while registration is not open, set it to an empty value when the session is full, or provide its Stripe Payment Link to enable registration. This applies to both Vilvoorde and Aalst slots. The separate open-water training link is not a course registration slot.
 
 ## Scripts
 

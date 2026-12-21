@@ -106,13 +106,14 @@ test.describe('zwem.coach Homepage', () => {
     )
   })
 
-  test('should show upcoming status for periods without links', async ({
+  test('should show full status for configured empty links', async ({
     page,
   }) => {
-    // April–June has no configured links and has not started yet.
+    // Both April–June slots are configured with empty values in Playwright.
+    await expect(page.getByText(/Volzet/i)).toHaveCount(2)
     await expect(
       page.getByText(/Inschrijvingen openen binnenkort/i)
-    ).toHaveCount(1)
+    ).toHaveCount(0)
   })
 
   test('should display location information', async ({ page }) => {
